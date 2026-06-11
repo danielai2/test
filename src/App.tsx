@@ -242,7 +242,7 @@ function App() {
     setActiveCol(1);
   }
 
-  function closeTab(fileId: string, event?: MouseEvent<HTMLButtonElement>) {
+  function closeTab(fileId: string, event?: MouseEvent<HTMLElement>) {
     event?.stopPropagation();
     setOpenTabs((tabs) => {
       const next = tabs.filter((tab) => tab !== fileId);
@@ -791,7 +791,7 @@ function TabBar({
   tabs: string[];
   activeFileId: string;
   setActiveFileId: (fileId: string) => void;
-  closeTab: (fileId: string, event?: MouseEvent<HTMLButtonElement>) => void;
+  closeTab: (fileId: string, event?: MouseEvent<HTMLElement>) => void;
 }) {
   return (
     <div className="tab-bar">
