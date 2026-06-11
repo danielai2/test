@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-editor: #1E1E1E;
+  --bg-sidebar: #252526;
+  --bg-activity: #333333;
+  --bg-tab-inactive: #2D2D2D;
+  --bg-tab-active: #1E1E1E;
+  --bg-status: #007ACC;
+  --bg-title: #3C3C3C;
+  --bg-panel: #1E1E1E;
+  --bg-input: #3C3C3C;
+  --text-primary: #D4D4D4;
+  --text-muted: #858585;
+  --accent: #007ACC;
+  --accent-purple: #6C38BC;
+  --selection: #264F78;
+  --border: #3C3C3C;
+  --border-panel: #252526;
+  --line-number: #858585;
+  --syn-keyword: #569CD6;
+  --syn-string: #CE9178;
+  --syn-comment: #6A9955;
+  --syn-function: #DCDCAA;
+  --syn-type: #4EC9B0;
+  --syn-number: #B5CEA8;
+  --syn-operator: #D4D4D4;
+  --syn-tag: #4EC9B0;
+  --syn-attr: #9CDCFE;
+  --syn-punctuation: #808080;
+  --error: #F14C4C;
+  --warning: #CCA700;
+  --current-line: rgba(255,255,255,0.04);
+  --hover-bg: rgba(255,255,255,0.07);
+  --active-bg: rgba(255,255,255,0.12);
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-editor);
+  color: var(--text-primary);
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+input, textarea {
+  background: none;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Blink animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: #AEAFAD;
+  vertical-align: text-bottom;
+}
+
+/* Syntax highlighting spans */
+.syn-keyword   { color: var(--syn-keyword); }
+.syn-string    { color: var(--syn-string); }
+.syn-comment   { color: var(--syn-comment); font-style: italic; }
+.syn-function  { color: var(--syn-function); }
+.syn-type      { color: var(--syn-type); }
+.syn-number    { color: var(--syn-number); }
+.syn-operator  { color: var(--syn-operator); }
+.syn-tag       { color: var(--syn-tag); }
+.syn-attr      { color: var(--syn-attr); }
+.syn-punct     { color: var(--syn-punctuation); }
+.syn-plain     { color: var(--text-primary); }
+.syn-jsx       { color: var(--syn-tag); }
+.syn-prop      { color: var(--syn-attr); }
