@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daniel IDE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="dark">
+    <div id="app" class="ide-root">
+      <header class="title-bar">
+        <div class="window-controls">
+          <span class="window-dot red"></span>
+          <span class="window-dot yellow"></span>
+          <span class="window-dot green"></span>
+        </div>
+        <div class="app-title">
+          <span class="app-logo">◼</span>
+          <span>Daniel IDE</span>
+        </div>
+        <nav class="menu-bar">
+          <button class="menu-trigger" data-menu="file">File</button>
+          <button class="menu-trigger" data-menu="edit">Edit</button>
+          <button class="menu-trigger" data-menu="selection">Selection</button>
+          <button class="menu-trigger" data-menu="view">View</button>
+          <button class="menu-trigger" data-menu="go">Go</button>
+          <button class="menu-trigger" data-menu="run">Run</button>
+          <button class="menu-trigger" data-menu="terminal">Terminal</button>
+          <button class="menu-trigger" data-menu="help">Help</button>
+        </nav>
+        <div id="menuDropdown" class="menu-dropdown hidden"></div>
+      </header>
+
+      <div class="main-shell">
+        <aside class="activity-bar">
+          <button class="activity-btn active" data-view="explorer" title="Explorer">🗂</button>
+          <button class="activity-btn" data-view="search" title="Search">🔍</button>
+          <button class="activity-btn" data-view="source" title="Source Control">🌿</button>
+          <button class="activity-btn" data-view="run" title="Run & Debug">🐞</button>
+          <button class="activity-btn" data-view="extensions" title="Extensions">🧩</button>
+          <div class="activity-spacer"></div>
+          <button class="activity-btn" data-view="settings" title="Settings">⚙</button>
+        </aside>
+
+        <aside id="sidebar" class="sidebar"></aside>
+        <div id="sidebarResizeHandle" class="resize-handle vertical"></div>
+
+        <section class="workspace">
+          <div class="tab-bar">
+            <div id="tabs" class="tabs"></div>
+            <div class="tab-overflow">
+              <button id="overflowBtn" class="overflow-btn">▸</button>
+              <div id="overflowMenu" class="overflow-menu hidden"></div>
+            </div>
+          </div>
+
+          <div id="editorRegion" class="editor-region">
+            <div id="editorPanePrimary" class="editor-pane"></div>
+            <div id="editorPaneSecondary" class="editor-pane hidden"></div>
+          </div>
+
+          <section id="bottomPanel" class="bottom-panel">
+            <div id="panelResizeHandle" class="panel-resize-handle"></div>
+            <div class="panel-tabs">
+              <button class="panel-tab active" data-panel="terminal">TERMINAL</button>
+              <button class="panel-tab" data-panel="problems">PROBLEMS</button>
+              <button class="panel-tab" data-panel="output">OUTPUT</button>
+              <button class="panel-tab" data-panel="debug">DEBUG CONSOLE</button>
+              <button id="panelCloseBtn" class="panel-close-btn">×</button>
+            </div>
+            <div id="panelBody" class="panel-body"></div>
+          </section>
+        </section>
+
+        <div id="rightResizeHandle" class="resize-handle vertical right hidden"></div>
+        <aside id="rightPanel" class="right-panel hidden"></aside>
+      </div>
+
+      <footer class="status-bar">
+        <div class="status-left">
+          <span>⎇ main</span>
+          <span>Ⓢ 0</span>
+          <span>⚠ 1</span>
+        </div>
+        <div class="status-right">
+          <span>TypeScript React</span>
+          <span>UTF-8</span>
+          <span>LF</span>
+          <span id="cursorStatus">Ln 12, Col 8</span>
+          <span>Spaces: 2</span>
+          <span>Prettier</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="contextMenu" class="context-menu hidden"></div>
+
+    <div id="commandPaletteBackdrop" class="palette-backdrop hidden">
+      <div class="palette-modal">
+        <div class="palette-input-row">
+          <span class="palette-prefix">&gt;</span>
+          <input
+            id="commandInput"
+            type="text"
+            class="palette-input"
+            placeholder="Type a command"
+            autocomplete="off"
+          />
+        </div>
+        <ul id="commandList" class="command-list"></ul>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
